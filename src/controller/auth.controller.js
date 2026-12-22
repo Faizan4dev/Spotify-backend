@@ -24,11 +24,11 @@ async function userRegister(req, res) {
   });
 
   const token = jwt.sign(
-    { username: username, role: role },
+    { username: newUser.username, role: newUser.role },
     process.env.JWT_SECRET,
   );
 
-  res.cookie("tokenn", token);
+  res.cookie("token", token);
   res.status(201).json({ message: "User registered successfully", newUser });
 }
 
@@ -56,7 +56,11 @@ async function userLogin(req, res) {
 
   res.cookie("token", token);
 
-  res.status(200).json({ message: "User logged in successfully", isUser });
+  // console.log(token);
+
+  res
+    .status(200)
+    .json({ message: "User logged in successfully", isUser, token });
 }
 
 module.exports = { userRegister, userLogin };
